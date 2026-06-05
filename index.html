@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mae Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:   #0d1b4b;
+  --ink:    #111116;
+  --mid:    #5a6076;
+  --silver: #c8ccdb;
+  --paper:  #f7f7f5;
+  --white:  #ffffff;
+  --accent: #c9a96e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--paper);
+  font-family: 'Syne', sans-serif;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+/* ══ SLIDE BASE ══ */
+.slide {
+  position: fixed; inset: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+
+/* ══ TOP BAR ══ */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px 12px;
+  border-bottom: 1px solid var(--silver);
+  flex-shrink: 0;
+}
+.topbar-id {
+  font-size: 9px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--mid);
+  font-weight: 600;
+}
+.topbar-counter {
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--silver);
+}
+
+/* ══ NAV BUTTON ══ */
+.nav-btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: none;
+  border: 1px solid var(--navy);
+  padding: 5px 16px;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.nav-btn:hover { background: var(--navy); color: var(--white); }
+
+/* ══ FOOTER BAR ══ */
+.footbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 28px;
+  border-top: 1px solid var(--silver);
+  flex-shrink: 0;
+}
+.foot-meta {
+  font-size: 8.5px;
+  letter-spacing: .12em;
+  color: var(--silver);
+  text-transform: uppercase;
+}
+
+/* ══ ADAPTIVE IMAGE CONTAINER ══ */
+.img-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--navy);
+  position: relative;
+}
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+/* Named size variants */
+.img-frame.portrait { aspect-ratio: 3/4; height: auto; }
+.img-frame.square    { aspect-ratio: 1/1; height: auto; }
+.img-frame.banner    { aspect-ratio: 16/6; height: auto; }
+.img-frame.fill      { width: 100%; height: 100%; }
+
+/* ══ SECTION HEADING ══ */
+.section-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 14px;
+  line-height: 1;
+}
+.section-h span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ══════════════════════════════
+   SLIDE 1 — COVER
+══════════════════════════════ */
+#s1 { justify-content: center; align-items: center; }
+
+.cover-card {
+  width: 520px;
+  max-width: 90vw;
+  border: 1.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 260px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--navy);
+}
+.cover-left {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--white);
+}
+.cover-left-top {}
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  display: block;
+}
+.cover-sub {
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: var(--mid);
+  text-transform: uppercase;
+  margin-top: 8px;
+  display: block;
+}
+.cover-right {
+  /* image frame fills this cell */
+  position: relative;
+  background: var(--ink);
+  min-height: 220px;
+}
+.cover-right .img-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  clip-path: polygon(32% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* ══════════════════════════════
+   SLIDE 2 — ABOUT ME
+══════════════════════════════ */
+#s2 .body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 24px;
+  padding: 20px 28px 0;
+  min-height: 0;
+}
+#s2 .about-text p {
+  font-size: 12px;
+  line-height: 1.95;
+  color: #333;
+  font-family: 'Syne', sans-serif;
+}
+#s2 .about-img {
+  /* fixed height so portrait fits nicely */
+  height: 100%;
+  max-height: 300px;
+}
+
+/* ══════════════════════════════
+   SLIDE 3 — SKILLS
+══════════════════════════════ */
+#s3 .body { flex: 1; padding: 16px 28px 0; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+.skill-col {
+  border: 1px solid var(--silver);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.skill-banner {
+  width: 100%;
+  height: 72px;
+}
+.skill-banner .img-frame {
+  height: 72px;
+  border-radius: 0;
+}
+/* fallback gradient if no img */
+.skill-banner.g1 .img-frame { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.skill-banner.g2 .img-frame { background: linear-gradient(135deg, #0d1b4b, #0d6efd); }
+.skill-banner.g3 .img-frame { background: linear-gradient(135deg, #6a0dad, #c850c0); }
+.skill-banner.g4 .img-frame { background: linear-gradient(135deg, #0f3460, #1a6b3a); }
+.skill-body { padding: 10px 12px; }
+.skill-body h4 {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: var(--navy);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.skill-body ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.skill-body ul li { font-size: 10.5px; color: var(--ink); font-weight: 600; letter-spacing: .04em; }
+
+/* ══════════════════════════════
+   SLIDE 4 — PROJECTS
+══════════════════════════════ */
+#s4 .body { flex: 1; padding: 16px 28px 0; }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.proj-card { border: 1px solid var(--silver); border-radius: 3px; overflow: hidden; }
+.proj-thumb {
+  width: 100%;
+  height: 90px;
+}
+.proj-thumb .img-frame { border-radius: 0; height: 90px; }
+.proj-thumb.g1 .img-frame { background: linear-gradient(135deg, #56ab2f, #a8e063); }
+.proj-thumb.g2 .img-frame { background: linear-gradient(135deg, #0d6efd, #1a2e6e); }
+.proj-thumb.g3 .img-frame { background: #111; }
+.proj-info { padding: 10px 12px; }
+.proj-info strong {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--navy);
+  display: block;
+  margin-bottom: 4px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.proj-info p { font-size: 10.5px; color: #555; line-height: 1.55; }
+
+/* ══════════════════════════════
+   SLIDE 5 — OBJECTIVES
+══════════════════════════════ */
+#s5 .body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 24px;
+  padding: 16px 28px 0;
+  align-items: start;
+}
+#s5 .obj-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+#s5 .obj-list li {
+  font-size: 11.5px;
+  color: #333;
+  line-height: 1.7;
+  font-weight: 500;
+  padding-left: 12px;
+  position: relative;
+}
+#s5 .obj-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+#s5 .obj-img {
+  height: 220px;
+  width: 100%;
+}
+
+/* ══════════════════════════════
+   SLIDE 6 — CONTACT INTRO
+══════════════════════════════ */
+#s6 .body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 24px;
+  padding: 24px 28px 0;
+  align-items: center;
+}
+#s6 .contact-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2;
+  color: var(--ink);
+  letter-spacing: .04em;
+  max-width: 340px;
+}
+#s6 .contact-img { height: 180px; width: 100%; }
+
+/* ══════════════════════════════
+   SLIDE 7 — CONTACT FORM
+══════════════════════════════ */
+#s7 .body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 24px;
+  padding: 16px 28px 0;
+  align-items: start;
+}
+.cform { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cfield { display: flex; flex-direction: column; gap: 4px; }
+.cfield label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--mid);
+  text-transform: uppercase;
+}
+.cfield input, .cfield textarea {
+  border: 1px solid var(--silver);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: 'Syne', sans-serif;
+  outline: none;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 2px;
+  transition: border-color .15s;
+}
+.cfield textarea { height: 80px; resize: none; }
+.cfield input:focus, .cfield textarea:focus { border-color: var(--navy); }
+#s7 .form-img { height: 200px; width: 100%; }
+#s7 .footbar { justify-content: space-between; }
+
+/* ══════════════════════════════
+   SLIDE 8 — THANK YOU
+══════════════════════════════ */
+#s8 { justify-content: center; align-items: center; }
+.ty-card {
+  width: 460px;
+  max-width: 90vw;
+  border: 1.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 220px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--accent);
+}
+.ty-left {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--white);
+}
+.ty-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--navy);
+  font-style: italic;
+}
+.ty-info {
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: var(--mid);
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+.ty-right {
+  position: relative;
+  background: var(--ink);
+  min-height: 180px;
+}
+.ty-right .img-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  clip-path: polygon(32% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SLIDE 1 — COVER ══ -->
+<div class="slide active" id="s1">
+  <div class="cover-card">
+    <div class="cover-left">
+      <div class="cover-left-top">
+        <span class="cover-title">Mae</span>
+        <span class="cover-sub">Portfolio · Computer Engineering</span>
+      </div>
+      <button class="nav-btn" onclick="go(2)">Enter</button>
+    </div>
+    <div class="cover-right">
+      <!-- Remplacer le src par le chemin de votre image -->
+      <div class="img-frame fill">
+        <img src="" alt="Cover visual"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 2 — ABOUT ME ══ -->
+<div class="slide" id="s2">
+  <div class="topbar">
+    <span class="topbar-id">About Me</span>
+    <span class="topbar-counter">02 / 08</span>
+  </div>
+  <div class="body">
+    <div class="about-text">
+      <h2 class="section-h"># <span>About</span> Me</h2>
+      <p>Hello! I am currently a university student at UIT of Douala, Cameroon, studying Computer Engineering. I hold a GCE A Level and am deeply passionate about computer science. A driven and dependable professional with a meticulous eye for detail, I have always been fascinated by how technology solves complex, real-world problems. My core mission is to build innovative Fintech solutions that make financial services more accessible, seamless and secure.</p>
+    </div>
+    <div class="about-img">
+      <!-- Image adaptive — s'adapte à la div indépendamment de ses dimensions réelles -->
+      <div class="img-frame fill">
+        <img src="fintech.png" alt="About visual"/>
+      </div>
+    </div>
+  </div>
+  <div class="footbar">
+    <span class="foot-meta">Guiadem Maeva</span>
+    <button class="nav-btn" onclick="go(3)">Next</button>
+  </div>
+</div>
+
+<!-- ══ SLIDE 3 — SKILLS ══ -->
+<div class="slide" id="s3">
+  <div class="topbar">
+    <span class="topbar-id">Skills</span>
+    <span class="topbar-counter">03 / 08</span>
+  </div>
+  <div class="body">
+    <h2 class="section-h"># My <span>Skills</span></h2>
+    <div class="skills-grid">
+
+      <div class="skill-col">
+        <div class="skill-banner g1">
+          <!-- Image adaptive pour chaque catégorie -->
+          <div class="img-frame fill">
+            <img src="ordi.PNG" alt="Languages"/>
+          </div>
+        </div>
+        <div class="skill-body">
+          <h4>Languages</h4>
+          <ul>
+            <li>Python</li><li>C++</li><li>C</li><li>JavaScript</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill-col">
+        <div class="skill-banner g2">
+          <div class="img-frame fill">
+            <img src="SQL.PNG" alt="Database"/>
+          </div>
+        </div>
+        <div class="skill-body">
+          <h4>Database</h4>
+          <ul>
+            <li>SQL</li><li>PostgreSQL</li><li>MongoDB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill-col">
+        <div class="skill-banner g3">
+          <div class="img-frame fill">
+            <img src="FIL.PNG" alt="Frameworks"/>
+          </div>
+        </div>
+        <div class="skill-body">
+          <h4>Frameworks</h4>
+          <ul>
+            <li>React</li><li>Disnake</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill-col">
+        <div class="skill-banner g4">
+          <div class="img-frame fill">
+            <img src="HTML.PNG" alt="Others"/>
+          </div>
+        </div>
+        <div class="skill-body">
+          <h4>Others</h4>
+          <ul>
+            <li>HTML</li><li>CSS</li><li>SCSS</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="footbar">
+    <span class="foot-meta">Guiadem Maeva</span>
+    <button class="nav-btn" onclick="go(4)">Next</button>
+  </div>
+</div>
+
+<!-- ══ SLIDE 4 — PROJECTS ══ -->
+<div class="slide" id="s4">
+  <div class="topbar">
+    <span class="topbar-id">Projects</span>
+    <span class="topbar-counter">04 / 08</span>
+  </div>
+  <div class="body">
+    <h2 class="section-h"># My <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-thumb g1">
+          <!-- Image adaptive du projet -->
+          <div class="img-frame fill">
+            <img src="calculator.PNG" alt="Calculator project"/>
+          </div>
+        </div>
+        <div class="proj-info">
+          <strong>My Calculator</strong>
+          <p>Realisation of a web calculator for a professional project.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb g2">
+          <div class="img-frame fill">
+            <img src="CIEL.PNG" alt="Meteo project"/>
+          </div>
+        </div>
+        <div class="proj-info">
+          <strong>My Meteo</strong>
+          <p>Realisation of a weather forecast application.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb g3">
+          <div class="img-frame fill">
+            <img src="coiffure.PNG" alt="Venic Coiffure project"/>
+          </div>
+        </div>
+        <div class="proj-info">
+          <strong>Venic Coiffure</strong>
+          <p>Creation of a full beauty salon website.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="footbar">
+    <span class="foot-meta">Guiadem Maeva</span>
+    <button class="nav-btn" onclick="go(5)">Next</button>
+  </div>
+</div>
+
+<!-- ══ SLIDE 5 — OBJECTIVES ══ -->
+<div class="slide" id="s5">
+  <div class="topbar">
+    <span class="topbar-id">Objectives</span>
+    <span class="topbar-counter">05 / 08</span>
+  </div>
+  <div class="body">
+    <div class="left">
+      <h2 class="section-h"># My <span>Objectives</span></h2>
+      <ul class="obj-list">
+        <li>Build a strong foundation in computer science, mathematics and economics.</li>
+        <li>Understand the fundamentals of financial and banking systems.</li>
+        <li>Develop programming skills in Python, Java and SQL.</li>
+        <li>Gain knowledge of database management and cybersecurity.</li>
+        <li>Work on small projects related to digital payment.</li>
+        <li>Strengthen innovation and entrepreneurial skills.</li>
+        <li>Seek internships in technology and financial companies.</li>
+        <li>Improve communication, leadership and teamwork abilities.</li>
+      </ul>
+    </div>
+    <div class="right">
+      <!-- Image adaptive -->
+      <div class="obj-img">
+        <div class="img-frame fill" style="background: linear-gradient(135deg,#e8eeff,#c5d0ff);">
+          <img src="dollar.PNG" alt="Objectives illustration"/>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar">
+    <span class="foot-meta">Guiadem Maeva</span>
+    <button class="nav-btn" onclick="go(6)">Next</button>
+  </div>
+</div>
+
+<!-- ══ SLIDE 6 — CONTACT INTRO ══ -->
+<div class="slide" id="s6">
+  <div class="topbar">
+    <span class="topbar-id">Contact</span>
+    <span class="topbar-counter">06 / 08</span>
+  </div>
+  <div class="body">
+    <div class="left">
+      <h2 class="section-h"># <span>Contact</span> Me</h2>
+      <p class="contact-tagline">
+        I am always open to new opportunities<br>
+        and innovative projects.<br>
+        Feel free to reach out to discuss<br>
+        partnerships, internships,<br>
+        or professional opportunities.
+      </p>
+    </div>
+    <div class="right">
+      <div class="contact-img">
+        <div class="img-frame fill" style="background:linear-gradient(135deg,#ffd6d6,#ffe8cc);">
+          <img src="Fille.PNG" alt="Contact illustration"/>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar">
+    <span class="foot-meta">Guiadem Maeva</span>
+    <button class="nav-btn" onclick="go(7)">Next</button>
+  </div>
+</div>
+
+<!-- ══ SLIDE 7 — CONTACT FORM ══ -->
+<div class="slide" id="s7">
+  <div class="topbar">
+    <span class="topbar-id">Get In Touch</span>
+    <span class="topbar-counter">07 / 08</span>
+  </div>
+  <div class="body">
+    <div class="left">
+      <h2 class="section-h"># <span>Write</span> to Me</h2>
+      <div class="cform">
+        <div class="cform-row">
+          <div class="cfield">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" placeholder="Your name"/>
+          </div>
+          <div class="cfield">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="cfield">
+          <label for="f-title">Subject</label>
+          <input type="text" id="f-title" placeholder="Subject"/>
+        </div>
+        <div class="cfield">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" placeholder="Your message…"></textarea>
+        </div>
+        <button class="nav-btn" style="align-self:flex-start;">Send Message</button>
+      </div>
+    </div>
+    <div class="right">
+      <div class="form-img">
+        <div class="img-frame fill" style="background:linear-gradient(135deg,#e8e0ff,#d0c5ff);">
+          <img src="lunette.PNG" alt="Form illustration"/>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar">
+    <span class="foot-meta">Guiadem Maeva &nbsp;|&nbsp; @portfolio.mae</span>
+    <button class="nav-btn" onclick="go(8)">Next</button>
+  </div>
+</div>
+
+<!-- ══ SLIDE 8 — THANK YOU ══ -->
+<div class="slide" id="s8">
+  <div class="ty-card">
+    <div class="ty-left">
+      <p class="ty-title">Thank<br>You.</p>
+      <div class="ty-info">
+        maeva2200s@gmail.com<br>
+        +237 655 362 489
+      </div>
+      <button class="nav-btn" onclick="go(1)">Back to Start</button>
+    </div>
+    <div class="ty-right">
+      <!-- Image adaptive finale -->
+      <div class="img-frame fill">
+        <img src="" alt="Thank you visual"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const total = 8;
+let cur = 1;
+
+function go(n) {
+  document.getElementById('s' + cur).classList.remove('active');
+  cur = n;
+  document.getElementById('s' + cur).classList.add('active');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur === total ? 1 : cur + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(cur === 1 ? total : cur - 1);
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) {
+    dx < 0 ? go(cur === total ? 1 : cur + 1) : go(cur === 1 ? total : cur - 1);
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
